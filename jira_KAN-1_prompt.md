@@ -1,23 +1,23 @@
 # Implementation Task
 
 ## Objective
-Add a minimal Python program that displays the string “bnj” on the screen, satisfying the Jira ticket KAN-1.
+Create a minimal Python program that displays the string **“bnj”** on the screen, satisfying the ambiguous Jira requirement.
 
 ## Context
-The repository follows a standard Python package layout with a `src` directory for source code and a `tests` directory for unit tests. No existing functionality related to this task is present.
+The repository currently contains no Python script that outputs “bnj”. The task is to add a standalone script that can be executed directly from the command line.
 
 ## Requirements
-- Create a Python script that prints the literal string `bnj` to standard output.
-- Ensure the script can be executed directly (`python -m kanban_space.print_bnj`).
-- Add a unit test that verifies the output contains `bnj`.
-- Use only standard library modules.
+- The program must be written in Python.
+- When executed, it should print the exact text `bnj` followed by a newline.
+- The script should be runnable with `python bnj_display.py`.
+- No external dependencies or complex logic are required.
 
 ## Implementation
-1. **Create the module**  
-   Add a new file `src/kanban_space/print_bnj.py` with the following content:
+1. **Create the script**  
+   Add a new file at the repository root named `bnj_display.py` with the following content:
 
    ```python
-   # src/kanban_space/print_bnj.py
+   # bnj_display.py
    """
    Simple script to display 'bnj' on the screen.
    """
@@ -30,20 +30,19 @@ The repository follows a standard Python package layout with a `src` directory f
        main()
    ```
 
-2. **Add a test**  
-   Create `tests/test_print_bnj.py`:
+2. **Add a basic test** (optional but recommended)  
+   Create a test file `tests/test_bnj_display.py` to verify the output:
 
    ```python
-   # tests/test_print_bnj.py
+   # tests/test_bnj_display.py
    import subprocess
    import sys
-   from pathlib import Path
+   import os
 
-   def test_print_bnj_output(capsys):
+   def test_bnj_output():
        """Ensure the script prints 'bnj'."""
-       # Run the module as a script
        result = subprocess.run(
-           [sys.executable, "-m", "kanban_space.print_bnj"],
+           [sys.executable, os.path.join(os.path.dirname(__file__), "..", "bnj_display.py")],
            capture_output=True,
            text=True,
        )
@@ -51,34 +50,31 @@ The repository follows a standard Python package layout with a `src` directory f
        assert result.stdout.strip() == "bnj"
    ```
 
-3. **Update `__init__.py`**  
-   Ensure `src/kanban_space/__init__.py` exists (create if missing) so the module is importable.
+   *If the repository already contains a `tests` directory, place the file there; otherwise create the directory.*
 
-4. **Add to `setup.cfg` or `pyproject.toml`**  
-   If the project uses `setuptools`, confirm that `src` is included in `packages`. No changes needed if already configured.
-
-5. **Run tests**  
-   Execute `pytest` to confirm the new test passes.
+3. **Update `__init__` or packaging**  
+   No changes to existing modules are required. The script is standalone.
 
 ## Acceptance Criteria
-- The script `kanban_space.print_bnj` runs without errors and prints `bnj` to stdout.
-- The unit test `test_print_bnj_output` passes, confirming correct output.
-- No other parts of the project are affected.
+- Running `python bnj_display.py` outputs exactly `bnj` followed by a newline.
+- The test `tests/test_bnj_display.py` passes, confirming correct behavior.
+- No errors or exceptions occur during execution.
 
 ## Validation
-1. Run the script manually:
+1. Execute the script manually:
    ```bash
-   python -m kanban_space.print_bnj
+   python bnj_display.py
    ```
-   Expected output:
+   Verify the console shows:
    ```
    bnj
    ```
-2. Run the test suite:
+
+2. Run the test suite (assuming `pytest` is used):
    ```bash
-   pytest tests/test_print_bnj.py
+   pytest tests/test_bnj_display.py
    ```
-   Expected result: all tests pass.
+   Ensure the test passes.
 
 ## Final Report
-Implemented a minimal Python program that prints “bnj” and added a corresponding unit test. All tests pass, fulfilling the Jira ticket requirements.
+Implemented a minimal Python script `bnj_display.py` that prints “bnj” to the console, along with a corresponding test to validate its output. No existing project files were modified, and the new files are added in a straightforward, idiomatic manner.
